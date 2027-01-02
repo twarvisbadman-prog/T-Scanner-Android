@@ -1,16 +1,15 @@
-# T-Scanner Android
+# T-Scanner
 
-Native Android document scanner inspired by the original T-Scanner website (twarvisscanner.vercel.app).
+Android app version of the T-Scanner website. Free, no account, works offline.
 
-## Current native features
-- CameraX live camera and capture
-- Import multiple images from the device gallery
-- Local image filters (original, black & white, enhanced)
-- Multi-page PDF creation saved to Downloads/T-Scanner
-- On-device text recognition using the bundled ML Kit Latin recognizer
-- No account, upload, or network connection required for core scanning and PDF export
+- Live scanner with auto edge detection, corner adjustment and straightening
+- Natural, Color, Gray and Black & white pages
+- Rotate, delete and reorder pages
+- Photos to PDF, Merge PDFs, Compress PDF
+- PDFs are saved on the phone and can be shared
 
-## Build
-Run `gradle assembleDebug` with JDK 17 and Android SDK installed. GitHub Actions builds the debug APK on every relevant push and uploads it as an artifact.
+Merged and compressed PDFs store each page as a picture.
 
-Minimum Android version: Android 6.0 (API 23). Camera and OCR availability depend on device hardware and bundled model support.
+## Get the APK
+Open the latest run under **Actions**, download **T-Scanner**, unzip and install `T-Scanner.apk`.
+Needs Android 6 or newer.
