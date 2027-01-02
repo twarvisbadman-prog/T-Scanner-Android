@@ -52,6 +52,7 @@ class MainActivity : AppCompatActivity() {
     private var docName = "twarvis_doc"
     private var pendingSave: File? = null
     private var busy: AlertDialog? = null
+    private var busyText: TextView? = null
     private var drawing = 0
 
     private val askCamera = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
@@ -161,6 +162,7 @@ class MainActivity : AppCompatActivity() {
     /** Runs slow work off the screen thread, with a plain "please wait" box. */
     private fun <T> work(message: String, job: () -> T, done: (T) -> Unit) {
         val text = label(message, 15f).apply { setPadding(dp(24), dp(24), dp(24), dp(24)) }
+        busyText = text
         busy = AlertDialog.Builder(this).setView(text).setCancelable(false).show()
         worker.execute {
             val result = try { Result.success(job()) } catch (e: Throwable) { Result.failure(e) }
@@ -178,8 +180,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun progress(s: String) = runOnUiThread { busy?.let { d -> findText(d.window!!.decorView)?.text = s } }
-    private fun findText(v: View): TextView? = if (v is TextView) v else (v as? ViewGroup)?.let { g -> (0 until g.childCount).firstNotNullOfOrNull { findText(g.getChildAt(it)) } }
+    private fun progress(s: String) = runOnUiThread { busyText?.text = s }
 
     // ---------- home ----------
 
@@ -436,6 +437,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun saved(uri: Uri) {
+        if (screen == "review") { // like the website: start fresh once the PDF is made
+            pages.forEach { it.file.delete() }
+            pages.clear()
+            current = 0
+            if (fromPhotos) showHome() else showCamera()
+        }
         val bytes = fileSize(uri)
         val size = if (bytes > 1024 * 1024) String.format("%.1f MB", bytes / 1048576.0) else "${bytes / 1024} KB"
         val where = if (Build.VERSION.SDK_INT >= 29) "It's in Downloads, in the T-Scanner folder." else "It's where you chose to keep it."

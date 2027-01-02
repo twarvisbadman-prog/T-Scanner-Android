@@ -46,7 +46,7 @@ fun rebuildPdfs(context: Context, sources: List<Uri>, level: Level, out: OutputS
     var done = 0
     sources.forEach { uri ->
         // Copy first: some file providers do not allow the random access PdfRenderer needs.
-        val copy = File.createTempFile("in", ".pdf", context.cacheDir)
+        val copy = File.createTempFile("input", ".pdf", context.cacheDir)
         try {
             context.contentResolver.openInputStream(uri)!!.use { input -> copy.outputStream().use { input.copyTo(it) } }
             ParcelFileDescriptor.open(copy, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
